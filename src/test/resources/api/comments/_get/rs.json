@@ -1,0 +1,7 @@
+{
+  "postId": "regex:[\\d]+",
+  "id": "regex:[\\d]+",
+  "name": "regex:.*",
+  "email": "regex:.*@.*",
+  "body": "regex:.*"
+}
