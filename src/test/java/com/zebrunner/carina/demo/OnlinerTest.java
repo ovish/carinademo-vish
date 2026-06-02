@@ -18,35 +18,27 @@ public class OnlinerTest implements IAbstractTest {
 
         SoftAssert softAssert = new SoftAssert();
 
-        // 1. open Onliner
         HomePage homePage = new HomePage(getDriver());
         homePage.open();
         softAssert.assertTrue(homePage.isPageOpened(), "Home page is not opened");
 
-        // 2. go to catalog
         CatalogPage catalogPage = homePage.goToCatalog();
         softAssert.assertTrue(catalogPage.isPageOpened(), "Catalog page is not opened");
 
-        // 3. click mobile
         MobilePage mobilePage = catalogPage.goToMobile();
         softAssert.assertTrue(mobilePage.isPageOpened(), "Mobile page is not opened");
 
-        // 4. check all items have template
         softAssert.assertTrue(mobilePage.allItemsHaveTemplate(),
                 "Not all items have title, photo, price");
 
-        // save data from list
         String titleFromList = mobilePage.getFirstItemTitle();
         String priceFromList = mobilePage.getFirstItemPrice();
 
-        // 5. choose Apple
         mobilePage.goToApple();
 
-        // 6. find iPhone 17
         PhonePage phonePage = mobilePage.clickPhone("iPhone 17");
         softAssert.assertTrue(phonePage.isPageOpened(), "Phone page is not opened");
 
-        // 7. check info matches
         softAssert.assertEquals(phonePage.getTitle(), titleFromList,
                 "Title does not match");
         softAssert.assertEquals(phonePage.getPrice(), priceFromList,
@@ -61,33 +53,26 @@ public class OnlinerTest implements IAbstractTest {
 
         SoftAssert softAssert = new SoftAssert();
 
-        // 1. open Onliner
         HomePage homePage = new HomePage(getDriver());
         homePage.open();
         softAssert.assertTrue(homePage.isPageOpened(), "Home page is not opened");
 
-        // 2. go to catalog
         CatalogPage catalogPage = homePage.goToCatalog();
         softAssert.assertTrue(catalogPage.isPageOpened(), "Catalog page is not opened");
 
-        // 3. click mobile
         MobilePage mobilePage = catalogPage.goToMobile();
         softAssert.assertTrue(mobilePage.isPageOpened(), "Mobile page is not opened");
 
-        // 4. choose Apple
         mobilePage = mobilePage.goToApple();
 
-        // 5. check 2 phones to compare
         String phone1Title = mobilePage.getFirstItemTitle();
         String phone1Price = mobilePage.getFirstItemPrice();
         mobilePage.checkPhoneToCompare(0);
         mobilePage.checkPhoneToCompare(1);
 
-        // 6. click compare
         ComparePage comparePage = mobilePage.clickCompare();
         softAssert.assertTrue(comparePage.isPageOpened(), "Compare page is not opened");
 
-        // 7. check phones are compared
         softAssert.assertEquals(comparePage.getPhonesCount(), 2,
                 "Should be 2 phones to compare");
         softAssert.assertEquals(comparePage.getPhoneTitle(0), phone1Title,
