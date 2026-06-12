@@ -43,6 +43,7 @@ public class OnlinerTest implements IAbstractTest {
                 "Title does not match");
         softAssert.assertEquals(phonePage.getPrice(), priceFromList,
                 "Price does not match");
+        softAssert.assertAll();
 
     }
 
@@ -79,6 +80,7 @@ public class OnlinerTest implements IAbstractTest {
                 "First phone title does not match");
         softAssert.assertEquals(comparePage.getPhonePrice(0), phone1Price,
                 "First phone price does not match");
+        softAssert.assertAll();
     }
 
 }
